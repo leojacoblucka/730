@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>730 Designs — Crafting Digital Excellence</title>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap)" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:     #2d6a4f;
+      --green-mid: #3a7d5e;
+      --green-lt:  #e8f5ee;
+      --teal:      #1a5c6b;
+      --gold:      #c9a84c;
+      --dark:      #111;
+      --mid:       #444;
+      --light:     #f9fafb;
+      --white:     #ffffff;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; height: 68px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-logo {
+      font-size: 1.6rem; font-weight: 900; color: var(--green);
+      letter-spacing: -0.5px; text-decoration: none;
+    }
+    .nav-logo span { color: var(--dark); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--mid);
+      font-weight: 500; font-size: 0.95rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green); color: var(--white);
+      padding: 0.5rem 1.4rem; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 6% 60px;
+      background: linear-gradient(135deg, #f0faf4 0%, #fff 60%, #e8f5ee 100%);
+      position: relative; overflow: hidden;
+    }
+
+    #hero::before {
+      content: '730';
+      position: absolute; right: -2%;  bottom: -8%;
+      font-size: 28vw; font-weight: 900;
+      color: rgba(45,106,79,0.045);
+      line-height: 1; pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; max-width: 1200px; margin: auto; width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--green-lt); color: var(--green);
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 0.35rem 0.9rem;
+      border-radius: 100px; margin-bottom: 1.2rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 900; line-height: 1.12;
+      color: var(--dark); margin-bottom: 1.2rem;
+    }
+    .hero-text h1 em {
+      font-style: normal; color: var(--green);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem; color: var(--mid);
+      max-width: 480px; margin-bottom: 2rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--green); color: #fff;
+      padding: 0.85rem 2rem; border-radius: 9px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: all .2s;
+      border: 2px solid var(--green);
+    }
+    .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,106,79,.25); }
+
+    .btn-outline {
+      background: transparent; color: var(--green);
+      padding: 0.85rem 2rem; border-radius: 9px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: 2px solid var(--green);
+      transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--green-lt); transform: translateY(-2px); }
+
+    .hero-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .hero-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      border: 1px solid #e5e7eb;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .hero-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
+    .hero-card:first-child { grid-column: span 2; }
+
+    .hc-icon { font-size: 2rem; margin-bottom: .6rem; }
+    .hc-title { font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: .3rem; }
+    .hc-desc { font-size: .85rem; color: var(--mid); }
+
+    /* ── STATS ── */
+    #stats {
+      background: var(--green);
+      padding: 3rem 6%;
+    }
+    .stats-grid {
+      display: flex; justify-content: space-around; flex-wrap: wrap;
+      gap: 2rem; max-width: 900px; margin: auto;
+    }
+    .stat { text-align: center; color: #fff; }
+    .stat-num { font-size: 2.8rem; font-weight: 900; line-height: 1; }
+    .stat-label { font-size: .9rem; opacity: .85; margin-top: .3rem; }
+
+    /* ── SECTION SHARED ── */
+    section:not(#hero):not(#stats) { padding: 80px 6%; }
+    .section-tag {
+      display: inline-block; background: var(--green-lt);
+      color: var(--green); font-size: .78rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: .3rem .8rem; border-radius: 100px; margin-bottom: .8rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900;
+      color: var(--dark); margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: var(--mid);
+      max-width: 560px; margin-bottom: 3rem;
+    }
+    .center { text-align: center; }
+    .center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--light); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1200px; margin: auto;
+    }
+    .service-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 2rem; border: 1px solid #e5e7eb;
+      transition: all .25s; position: relative; overflow: hidden;
+    }
+    .service-card::after {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--green); opacity: 0; transition: opacity .25s;
+    }
+    .service-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.09); transform: translateY(-4px); }
+    .service-card:hover::after { opacity: 1; }
+
+    .sc-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--green-lt); display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .sc-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .sc-desc { font-size: .92rem; color: var(--mid); }
+    .sc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .sc-tag {
+      background: var(--green-lt); color: var(--green);
+      font-size: .75rem; font-weight: 600; padding: .2rem .65rem;
+      border-radius: 100px;
+    }
+
+    /* ── PROCESS ── */
+    #process { background: #fff; }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; max-width: 1100px; margin: auto; position: relative;
+    }
+    .process-step {
+      text-align: center; padding: 1.8rem 1.2rem;
+      border-radius: var(--radius);
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      transition: box-shadow .2s;
+    }
+    .process-step:hover { box-shadow: 0 8px 28px rgba(0,0,0,.08); }
+    .ps-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--green); color: #fff;
+      font-weight: 800; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .ps-title { font-weight: 700; margin-bottom: .4rem; }
+    .ps-desc { font-size: .88rem; color: var(--mid); }
+
+    /* ── WHY US ── */
+    #why {
+      background: linear-gradient(135deg, #0d3d2e 0%, #1a5c45 100%);
+      color: #fff;
+    }
+    #why .section-title { color: #fff; }
+    #why .section-sub { color: rgba(255,255,255,.75); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: auto;
+    }
+    .why-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius); padding: 1.8rem;
+      transition: background .2s;
+    }
+    .why-card:hover { background: rgba(255,255,255,.12); }
+    .wc-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+    .wc-title { font-weight: 700; font-size: 1rem; margin-bottom: .4rem; }
+    .wc-desc { font-size: .88rem; color: rgba(255,255,255,.72); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--light); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; max-width: 1100px; margin: auto; align-items: start;
+    }
+    .contact-info h2 { font-size: 2rem; font-weight: 900; margin-bottom: 1rem; }
+    .contact-info p { color: var(--mid); margin-bottom: 2rem; }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .ci-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--green-lt); display: flex;
+      align-items: center; justify-content: center; font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .ci-label { font-size: .78rem; color: var(--mid); font-weight: 500; }
+    .ci-value { font-weight: 600; color: var(--dark); font-size: .95rem; }
+    .ci-value a { color: var(--green); text-decoration: none; }
+    .ci-value a:hover { text-decoration: underline; }
+
+    .contact-form {
+      background: #fff; border-radius: var(--radius);
+      padding: 2.5rem; border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: .85rem; font-weight: 600; color: var(--dark); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: .7rem 1rem; border: 1px solid #d1d5db;
+      border-radius: 8px; font-family: inherit; font-size: .95rem;
+      color: var(--dark); background: #fafafa;
+      transition: border-color .2s, box-shadow .2s; outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(45,106,79,.1);
+      background: #fff;
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      width: 100%; padding: .9rem;
+      background: var(--green); color: #fff;
+      border: none; border-radius: 9px;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-submit:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,106,79,.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17; color: rgba(255,255,255,.7);
+      padding: 3rem 6% 1.5rem;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem; max-width: 1200px; margin: auto;
+      padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 1.5rem;
+    }
+    .footer-logo {
+      font-size: 1.5rem; font-weight: 900; color: #fff; text-decoration: none;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline { font-size: .85rem; opacity: .6; margin-top: .2rem; }
+
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a {
+      color: rgba(255,255,255,.6); text-decoration: none;
+      font-size: .88rem; transition: color .2s;
+    }
+    .footer-links a:hover { color: #fff; }
+
+    .footer-bottom {
+      text-align: center; font-size: .82rem;
+      color: rgba(255,255,255,.35); max-width: 1200px; margin: auto;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-grid { flex-direction: column; align-items: center; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── SCROLL REVEAL (lightweight) ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">730 <span>Designs</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book a Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <span class="hero-tag">✦ Crafting Digital Excellence</span>
+      <h1>Unleash Your Brand's <em>Digital Potential</em></h1>
+      <p>Responsive web design, front-end development, and UX/UI design — built to convert, crafted to impress.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a Consultation →</a>
+        <a href="[leojacoblucka.netlify.app](https://leojacoblucka.netlify.app)" target="_blank" class="btn-outline">View Portfolio</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <div class="hc-icon">🖥️</div>
+        <div class="hc-title">Responsive Web Design</div>
+        <div class="hc-desc">Pixel-perfect layouts that look stunning on every screen size.</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon">⚡</div>
+        <div class="hc-title">Fast Delivery</div>
+        <div class="hc-desc">Quick turnarounds without compromising quality.</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon">🎨</div>
+        <div class="hc-title">Custom Design</div>
+        <div class="hc-desc">Unique, brand-aligned visuals built from scratch.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid reveal">
+    <div class="stat">
+      <div class="stat-num">730</div>
+      <div class="stat-label">Brand Identity</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3-in-1</div>
+      <div class="stat-label">Design · Dev · UX</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Revisions Until Perfect</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1200px;margin:auto;">
+    <div class="center reveal">
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title">Services Built for the Modern Web</h2>
+      <p class="section-sub">End-to-end digital solutions — from concept to deployment.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="sc-icon">🖥️</div>
+        <div class="sc-title">Responsive Web Design</div>
+        <div class="sc-desc">Crafting beautiful, mobile-first websites that deliver seamless experiences across all devices and screen sizes.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">HTML/CSS</span>
+          <span class="sc-tag">Mobile-First</span>
+          <span class="sc-tag">Cross-Browser</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">💻</div>
+        <div class="sc-title">Front-End Development</div>
+        <div class="sc-desc">Clean, performant code turning designs into fast-loading, interactive web experiences with modern frameworks.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">React</span>
+          <span class="sc-tag">JavaScript</span>
+          <span class="sc-tag">Performance</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🎨</div>
+        <div class="sc-title">UX/UI Design</div>
+        <div class="sc-desc">Intuitive, user-centered interface design that guides visitors toward meaningful actions and delightful experiences.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Figma</span>
+          <span class="sc-tag">Wireframing</span>
+          <span class="sc-tag">Prototyping</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🏷️</div>
+        <div class="sc-title">Brand Identity</div>
+        <div class="sc-desc">Logo design, color systems, and visual identity that make your brand instantly recognizable and memorable.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Logo Design</span>
+          <span class="sc-tag">Style Guide</span>
+          <span class="sc-tag">Typography</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🚀</div>
+        <div class="sc-title">Web Optimization</div>
+        <div class="sc-desc">Speed, accessibility, and SEO improvements that make your site rank higher and convert better.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Core Web Vitals</span>
+          <span class="sc-tag">SEO</span>
+          <span class="sc-tag">Accessibility</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="sc-icon">🛒</div>
+        <div class="sc-title">Landing Pages</div>
+        <div class="sc-desc">High-converting landing pages and product showcases designed to drive leads, sales, and sign-ups.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">CRO</span>
+          <span class="sc-tag">A/B Ready</span>
+          <span class="sc-tag">Fast Deploy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="max-width:1100px;margin:auto;">
+    <div class="center reveal">
+      <span class="section-tag">How It Works</span>
+      <h2 class="section-title">Simple. Transparent. Effective.</h2>
+      <p class="section-sub">A streamlined process that keeps you in the loop from day one.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="ps-num">1</div>
+        <div class="ps-title">Discovery</div>
+        <div class="ps-desc">We learn about your brand, goals, audience, and vision through a focused consultation.</div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">2</div>
+        <div class="ps-title">Design</div>
+        <div class="ps-desc">Wireframes and high-fidelity mockups created for your review and approval.</div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">3</div>
+        <div class="ps-title">Develop</div>
+        <div class="ps-desc">Clean, semantic code bringing the design to life — fast, responsive, and accessible.</div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">4</div>
+        <div class="ps-title">Review</div>
+        <div class="ps-desc">Your feedback drives revisions until every pixel is exactly right.</div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">5</div>
+        <div class="ps-title">Launch</div>
+        <div class="ps-desc">Deployment, testing, and handoff — your site goes live, polished and ready.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="max-width:1100px;margin:auto;">
+    <div class="center reveal">
+      <span class="section-tag" style="background:rgba(255,255,255,.12);color:#fff;">Why 730 Designs</span>
+      <h2 class="section-title">Crafting the Web, One Design at a Time</h2>
+      <p class="section-sub">What sets us apart isn't just skill — it's care, precision, and genuine investment in your success.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="wc-icon">🎯</div>
+        <div class="wc-title">Goal-Driven Design</div>
+        <div class="wc-desc">Every decision serves your business objectives — not just aesthetics.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">📱</div>
+        <div class="wc-title">Mobile-First Always</div>
+        <div class="wc-desc">Built for the way real people browse: on their phones, on the go.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">💬</div>
+        <div class="wc-title">Clear Communication</div>
+        <div class="wc-desc">No jargon, no ghosting — just transparent, timely updates throughout.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">⚙️</div>
+        <div class="wc-title">Clean Code</div>
+        <div class="wc-desc">Maintainable, well-structured code you can build on long-term.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">🔄</div>
+        <div class="wc-title">Unlimited Revisions</div>
+        <div class="wc-desc">We iterate until you're completely satisfied — no rushed sign-offs.</div>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">🏆</div>
+        <div class="wc-title">Proven Portfolio</div>
+        <div class="wc-desc">Real projects, real results — and a portfolio that speaks for itself.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-tag">Get in Touch</span>
+      <h2>Ready to Build Something Great?</h2>
+      <p>Book a free consultation and let's talk about how 730 Designs can elevate your brand's digital presence.</p>
+
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-value"><a href="tel:+918078879923">+91 8078879923</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-value"><a href="mailto:leojacoblucka@gmail.com">leojacoblucka@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🌐</div>
+        <div>
+          <div class="ci-label">Portfolio</div>
+          <div class="ci-value"><a href=" https://leojacoblucka.netlify.app" target="_blank">leojacoblucka.netlify.app</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🐙</div>
+        <div>
+          <div class="ci-label">GitHub</div>
+          <div class="ci-value"><a href="https://github.com/leojacoblucka" target="_blank">github.com/leojacoblucka</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="First Name" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Last Name" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="yourmail@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Responsive Web Design</option>
+          <option>Front-End Development</option>
+          <option>UX/UI Design</option>
+          <option>Brand Identity</option>
+          <option>Landing Page</option>
+          <option>Web Optimization</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us about your project</label>
+        <textarea placeholder="Describe your project, goals, timeline…"></textarea>
+      </div>
+      <button class="btn-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a class="footer-logo" href="#">730 <span>Designs</span></a>
+      <div class="footer-tagline">Crafting the web, one design at a time.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+      <a href=" https://leojacoblucka.netlify.app" target="_blank">Portfolio</a>
+      <a href="https://github.com/leojacoblucka" target="_blank">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 730 Designs · Leo Jacob Lucka · Front-end Developer & Designer · Kerala, India
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--green)' : '';
+    });
+  });
+</script>
+</body>
+</html>
